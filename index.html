@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Day — Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBE6E1; --paper2:#F0ECE8; --ink:#231F20; --muted:#6f6a66;
+  --line:rgba(35,31,32,.16); --card:rgba(240,236,232,.88);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Lora,Georgia,"Times New Roman",serif;font-style:italic;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.bgwrap{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--paper)}
+.bgwrap video{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.08);will-change:transform}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,230,225,.62),rgba(235,230,225,.45) 40%,rgba(235,230,225,.78));}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 5vw}
+nav{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;font-style:normal;font-size:15px}
+nav .brand{font-size:17px;letter-spacing:.02em}
+nav .links{display:flex;gap:26px;flex-wrap:wrap}
+nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-color:var(--ink)}
+.hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.eyebrow{font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+h1{font-style:normal;font-weight:500;font-size:clamp(3rem,8.6vw,7.4rem);line-height:.95;margin:0;max-width:11ch}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .ln:nth-child(2) span{animation-delay:.14s}
+h1 .ln:nth-child(3) span{animation-delay:.28s}
+@keyframes rise{to{transform:none}}
+.sub{font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.45;max-width:34rem;margin:26px 0 0}
+.scrollcue{margin-top:38px;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scrollcue::after{content:"";display:block;width:1px;height:44px;background:var(--ink);margin-top:10px;opacity:.5;animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(.3)}55%{transform:scaleY(1)}100%{transform:scaleY(.3)}}
+section{padding:12vh 0 4vh}
+.kicker{font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.premise p{font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.25;margin:.55em 0;max-width:24ch}
+.premise p:nth-child(odd){margin-left:auto;text-align:left}
+.moment{display:grid;grid-template-columns:.95fr 1.05fr;gap:5vw;align-items:end}
+.moment figure{margin:0}
+.moment img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;box-shadow:0 24px 60px rgba(35,31,32,.18)}
+.moment figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-style:normal;letter-spacing:.04em}
+.voices{display:flex;flex-direction:column;gap:20px}
+.voice{background:var(--card);border:1px solid var(--line);padding:20px 22px;font-size:1.25rem;line-height:1.4;backdrop-filter:blur(6px)}
+.voice b{display:block;font-style:normal;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.voice.shift{margin-left:10%}.voice.drop{margin-left:4%}
+.core{grid-column:1/-1;font-style:normal;font-weight:500;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;margin:5vh 0 0 auto;max-width:16ch}
+.kitchens{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.kcard{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.kcard:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(35,31,32,.16)}
+.kcard video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.kbody{padding:22px 24px 26px}
+.kbody h3{font-style:normal;font-weight:500;font-size:1.6rem;margin:0 0 8px}
+.kbody p{margin:.5em 0;line-height:1.5;font-size:1.05rem}
+.kbody ol{margin:12px 0 0;padding-left:1.2em;line-height:1.55;font-size:1rem}
+.tag{display:inline-block;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.mats{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mat{font-style:normal;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
+.mat em{font-style:italic;color:var(--muted)}
+.driftrow{display:flex;gap:22px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x proximity;cursor:grab}
+.driftrow img{-webkit-user-drag:none;user-select:none}
+.driftrow.dragging{cursor:grabbing;scroll-snap-type:none}
+.driftrow.nosnap{scroll-snap-type:none}
+.dcard{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.dcard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.dcard .db{padding:16px 18px 20px}
+.dcard b{font-style:normal;font-weight:500;font-size:1.7rem}
+.dcard time{display:block;font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--muted);margin:2px 0 8px}
+.dcard p{margin:0 0 10px;line-height:1.45}
+.state{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-right:6px}
+.marquee{overflow:hidden;margin:4vh -5vw 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 46s linear infinite}
+.track img{height:150px;aspect-ratio:3/2;object-fit:cover;display:block}
+@keyframes slide{to{transform:translateX(-50%)}}
+.numbers{display:flex;flex-wrap:wrap;gap:34px;margin-top:26px}
+.num b{display:block;font-style:normal;font-weight:500;font-size:2.4rem;line-height:1}
+.num span{font-size:14px;color:var(--muted)}
+.end{min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh}
+.quiet{font-style:normal;font-weight:500;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;max-width:15ch;margin:0 0 30px auto}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 34px}
+.cta{font-style:normal;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:15px;background:transparent;transition:background .25s,color .25s}
+.cta:hover{background:var(--ink);color:var(--paper2)}
+.cta.solid{background:var(--ink);color:var(--paper2)}
+.cta.solid:hover{background:transparent;color:var(--ink)}
+.colophon{font-size:14px;color:var(--muted);line-height:1.6;max-width:34rem}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){
+  .moment,.kitchens{grid-template-columns:1fr}
+  .voice.shift,.voice.drop{margin-left:0}
+  .premise p:nth-child(odd){margin-left:0}
+  .quiet{margin-left:0}
+  nav .links{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  h1 .ln span{transform:none}
+}
+
+/* S3: hidden scrollbar + progress line */
+.driftrow{scrollbar-width:none;padding-bottom:6px}
+.driftrow::-webkit-scrollbar{display:none}
+.driftprog{height:3px;background:rgba(35,31,32,.18);margin:16px 2px 0;position:relative;border-radius:99px;cursor:grab;touch-action:none}
+.driftprog:active{cursor:grabbing}
+.driftprog::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.driftprog i{position:absolute;left:0;top:0;height:3px;background:var(--ink);width:50%;border-radius:99px;transition:width .15s linear}
+
+.driftcount{font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--muted);margin:8px 2px 0;text-align:right}
+
+</style>
+</head>
+<body>
+<div class="bgwrap" aria-hidden="true">
+  <video id="bgvideo" autoplay muted loop playsinline poster="assets/kitchen-pale-bg-320.jpg">
+    <source src="clips/bg-loop.mp4" type="video/mp4">
+  </video>
+  <div class="veil"></div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <span class="brand">Memory Day</span>
+    <span class="links">
+      <a href="gallery/index.html">Memory Gallery</a>
+      <a href="my/index.html">My Archive</a>
+      <a href="kitchen.html">Virtual Memory Kitchen</a>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">Memory Day</p>
+    <h1>
+      <span class="ln"><span>Everything</span></span>
+      <span class="ln"><span>was recorded.</span></span>
+      <span class="ln"><span>Nobody's version was.</span></span>
+    </h1>
+    <p class="sub">A speculative archive where one memory is cooked again — and again — never the same way twice.</p>
+    <p class="scrollcue">Scroll</p>
+  </header>
+
+  <section class="premise">
+    <p class="kicker reveal">The premise</p>
+    <p class="reveal">Recording became exact.</p>
+    <p class="reveal">A photograph keeps the room. It does not keep what you felt, or what you got wrong.</p>
+    <p class="reveal">Each person's version of a moment keeps changing.</p>
+    <p class="reveal">It fades, and it drifts away from the people who were there.</p>
+  </section>
+
+  <section>
+    <p class="kicker reveal">One moment, three versions</p>
+    <div class="moment">
+      <figure class="reveal">
+        <img src="assets/M01-V1.jpg" alt="One version of a shared dinner, made in the kitchen">
+        <figcaption>One dish, made from one version of the same dinner.</figcaption>
+      </figure>
+      <div class="voices">
+        <p class="voice reveal"><b>Nia</b>It was raining. The window was white with it.</p>
+        <p class="voice shift reveal"><b>Omar</b>We argued about who was late, before anyone sat down.</p>
+        <p class="voice drop reveal"><b>Lea</b>The soup was too salty. That is all I still have.</p>
+      </div>
+      <p class="core reveal">Shared experience does not mean shared memory.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker reveal">Two kitchens, one protocol</p>
+    <div class="kitchens">
+      <article class="kcard reveal">
+        <video autoplay muted loop playsinline poster="assets/card-1.png">
+          <source src="clips/offline-clip.mp4" type="video/mp4">
+        </video>
+        <div class="kbody">
+          <span class="tag">Offline · Shared Kitchen</span>
+          <h3>Made by hand, together</h3>
+          <p>Real materials on a real table — slime, space sand, torn paper, mosaic glass, crystal beads. People who were there cook their own version side by side, and no two dishes come out alike.</p>
+          <ol>
+            <li>Choose a day. It is yours, the way a birthday is.</li>
+            <li>Fill in the recall form: what is still there, and in what state.</li>
+            <li>Cook it with your hands. Keep every version.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="kcard reveal">
+        <video autoplay muted loop playsinline poster="assets/AMA-M01-V1.jpg">
+          <source src="clips/online-clip.mp4" type="video/mp4">
+        </video>
+        <div class="kbody">
+          <span class="tag">Online · Virtual Kitchen</span>
+          <h3>The same kitchen, on screen</h3>
+          <p>Pick one of your memories, give each ingredient its current state, then cook freely in the Virtual Memory Kitchen — add the materials, chop, layer, plate it, and save it as the next version.</p>
+          <ol>
+            <li>Pick a memory and open its recall form.</li>
+            <li>Assign each ingredient a state — Vivid, Dim, Partial…</li>
+            <li>Cook, plate, and file it as a new version.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+    <div class="mats reveal" style="margin-top:26px">
+      <span class="mat">Mosaic glass <em>— Vivid</em></span>
+      <span class="mat">Space sand <em>— Partial</em></span>
+      <span class="mat">Torn paper <em>— Dim / Faded</em></span>
+      <span class="mat">Slime <em>— Inaccessible</em></span>
+      <span class="mat">Crystal beads <em>— Generalised</em></span>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker reveal">One memory, filed again</p>
+    <div class="driftrow">
+      <article class="dcard reveal"><img src="assets/AMA-M01-V1.jpg" alt="Version 0 dish"><div class="db"><b>V0</b><time>2019</time><p>The soup was too salty.</p><span class="state">Vivid</span></div></article>
+      <article class="dcard reveal"><img src="assets/SALMA-M01-V1.jpg" alt="Version 1 dish"><div class="db"><b>V1</b><time>2021</time><p>The rain on the glass is thinner.</p><span class="state">Dim</span></div></article>
+      <article class="dcard reveal"><img src="assets/M02-V2.jpg" alt="Version 2 dish"><div class="db"><b>V2</b><time>2024</time><p>She writes that she was not late.</p><span class="state">Partial</span></div></article>
+      <article class="dcard reveal"><img src="assets/M05-V2.jpg" alt="Version 3 dish"><div class="db"><b>V3</b><time>2027</time><p>Only “a family dinner” remains. The face opposite will not come back.</p><span class="state">Generalised</span><span class="state">Inaccessible</span></div></article>
+    </div><div class="driftprog"><i></i></div><p class="driftcount">V0 / V3</p>
+    <div class="numbers reveal">
+      <div class="num"><b>27</b><span>people in the archive</span></div>
+      <div class="num"><b>289</b><span>public versions</span></div>
+      <div class="num"><b>5</b><span>materials</span></div>
+      <div class="num"><b>8</b><span>cooking words</span></div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <img src="assets/AMA-M01-V1.jpg" alt=""><img src="assets/SALMA-M01-V1.jpg" alt=""><img src="assets/M00-V2.jpg" alt=""><img src="assets/M01-V1.jpg" alt=""><img src="assets/M02-V2.jpg" alt=""><img src="assets/M05-V2.jpg" alt=""><img src="assets/DAD-M02-V1.jpg" alt=""><img src="assets/ZHOUKE-M05-V1.jpg" alt=""><img src="assets/CHENYU-M03-V1.jpg" alt=""><img src="assets/SALMA-M03-V4.jpg" alt=""><img src="assets/LUPITA-M03-V6.jpg" alt=""><img src="assets/GENNARO-M03-V5.jpg" alt="">
+        <img src="assets/AMA-M01-V1.jpg" alt=""><img src="assets/SALMA-M01-V1.jpg" alt=""><img src="assets/M00-V2.jpg" alt=""><img src="assets/M01-V1.jpg" alt=""><img src="assets/M02-V2.jpg" alt=""><img src="assets/M05-V2.jpg" alt=""><img src="assets/DAD-M02-V1.jpg" alt=""><img src="assets/ZHOUKE-M05-V1.jpg" alt=""><img src="assets/CHENYU-M03-V1.jpg" alt=""><img src="assets/SALMA-M03-V4.jpg" alt=""><img src="assets/LUPITA-M03-V6.jpg" alt=""><img src="assets/GENNARO-M03-V5.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <p class="quiet reveal">A version is made slowly, the way a meal is, and then kept.</p>
+    <div class="ctas reveal">
+      <a class="cta solid" href="select.html">Try the Virtual Kitchen</a>
+      <a class="cta" href="gallery/index.html">Enter the Gallery</a>
+      <a class="cta" href="my/index.html">My Archive</a>
+    </div>
+    <div class="colophon reveal">
+      <p>A speculative design project. All people and memories are fictional.</p>
+      <p>A memory is reconstructed each time it is recalled. It is not a recording, played back.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Memory Day — introduction page (standalone draft)</span>
+    <span>Fictional archives for demonstration, built on the Memory Reconstruction Protocol.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var bg=document.getElementById('bgvideo');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(bg && !reduce){
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY||0;
+        bg.style.transform='scale(1.08) translateY('+(y*0.06)+'px)';
+        ticking=false;
+      });
+    },{passive:true});
+  }
+  if(reduce){ document.querySelectorAll('video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); }
+})();
+</script>
+<script>
+(function(){var r=document.querySelector('.driftrow');var prog=document.querySelector('.driftprog');var bar=document.querySelector('.driftprog i');var cnt=document.querySelector('.driftcount');if(!r||!bar||!prog)return;
+function upd(){var max=r.scrollWidth-r.clientWidth;var p=max>0?r.scrollLeft/max:0;bar.style.width=(50+p*50)+'%';if(cnt)cnt.textContent='V'+Math.min(3,Math.round(p*3))+' / V3';}
+r.addEventListener('scroll',upd,{passive:true});upd();
+/* drag the line itself, like a scrollbar */
+function seek(e){var rect=prog.getBoundingClientRect();var p=(e.clientX-rect.left)/rect.width;p=Math.max(0,Math.min(1,p));var max=r.scrollWidth-r.clientWidth;r.scrollLeft=p*max;}
+var pdrag=false;
+prog.addEventListener('pointerdown',function(e){pdrag=true;r.classList.add('nosnap');prog.setPointerCapture(e.pointerId);seek(e);});
+prog.addEventListener('pointermove',function(e){if(pdrag)seek(e);});
+['pointerup','pointercancel'].forEach(function(t){prog.addEventListener(t,function(){pdrag=false;r.classList.remove('nosnap');});});
+
+/* drag the cards themselves */
+var cdown=false,csx=0,csl=0;
+r.addEventListener('pointerdown',function(e){cdown=true;csx=e.pageX;csl=r.scrollLeft;r.classList.add('dragging');});
+window.addEventListener('pointermove',function(e){if(!cdown)return;r.scrollLeft=csl-(e.pageX-csx);});
+['pointerup','pointercancel'].forEach(function(t){window.addEventListener(t,function(){cdown=false;r.classList.remove('dragging');});});
+r.addEventListener('dragstart',function(e){e.preventDefault();});
+/* vertical wheel over the row scrolls it sideways, until it ends */
+r.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;var max=r.scrollWidth-r.clientWidth;var next=r.scrollLeft+e.deltaY;if(next>0&&next<max){e.preventDefault();r.scrollLeft=next;}},{passive:false});
+})();
+</script>
+</body>
+</html>

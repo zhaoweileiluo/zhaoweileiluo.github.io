@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Shared Memory</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<a class="skip" href="#" onclick="history.back();return false;">Back</a>
+<header class="nav">
+  <nav aria-label="Sections"><a data-section='day' href='../../index.html'>Memory Day</a><a data-section='gallery' href='../../gallery/index.html'>Memory Gallery</a><a data-section='archive' href='../../my/index.html' aria-current="page">My Archive</a><a data-section='kitchen' href='../../kitchen.html'>Virtual Memory Kitchen</a></nav>
+</header>
+<main id="content"><nav class='crumbs' id='crumbs' aria-label='Breadcrumb'><a href='../../my/index.html'>My Archive</a> <span class='sep'>/</span> <span>My Shared Memory</span></nav><div id="gate"><h1>My Archive</h1><p>This archive is yours. Sign in to open it. A name is optional.</p><form id="signin"><label>Name <input type="text" name="who" autocomplete="name"></label> <button type="submit">Sign in</button></form></div><div id="archive" hidden><p class="signout"><a id="signout" href="../../my/index.html">Sign out</a></p><h1>My Shared Memory</h1><p>The same hour, remembered by you and by someone who was there. Neither version corrects the other.</p><div class='index-list'><p><a href='pair-9.html'><span class='code'>M01 × DAD-M02</span> 林国平 <em>爸爸</em></a></p><p><a href='pair-10.html'><span class='code'>M02 × ZHOUKE-M05</span> 周可 <em>初中同桌</em></a></p><p><a href='pair-11.html'><span class='code'>M03 × LINYUE-M01</span> 林悦 <em>妹妹</em></a></p><p><a href='pair-12.html'><span class='code'>M05 × CHENYU-M03</span> 陈屿 <em>伴侣</em></a></p><p><a href='pair-13.html'><span class='code'>M07 × MUM-M04</span> 沈慧 <em>妈妈</em></a></p></div></div><script>const KEY='memoryday-my-archive';const openArchive=()=>{document.getElementById('gate').hidden=true;document.getElementById('archive').hidden=false;};if(localStorage.getItem(KEY)) openArchive();document.getElementById('signin').addEventListener('submit',ev=>{ev.preventDefault();localStorage.setItem(KEY,'1');openArchive();});document.getElementById('signout').addEventListener('click',()=>{localStorage.removeItem(KEY);});</script></main>
+<footer>
+  <p><a href="../../about.html">About</a></p>
+  <p class="fine">Fictional archives for demonstration, built on the Memory Reconstruction Protocol.</p>
+</footer>
+</body>
+</html>
